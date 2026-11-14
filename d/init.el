@@ -137,7 +137,6 @@
 (use-package clojure-mode
   :ensure t
   :pin "melpa"
-  :after (flycheck-clj-kondo)
   :hook ((clojure-mode . aar/lispy-parens)
          (clojure-mode . aar/massage-nrepl-bindings)
          (clojure-mode . whitespace-mode))
@@ -466,7 +465,9 @@
   (show-paren-mode 1))
 
 (defun aar/massage-nrepl-bindings ()
-  (define-key paredit-mode-map (kbd "C-c C-n") 'clean-up-buffer))
+  (require 'paredit)
+  (define-key paredit-mode-map (kbd "C-c C-n")
+              'clean-up-buffer))
 
 (use-package emacs-lisp-mode
   :ensure nil
