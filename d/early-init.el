@@ -33,6 +33,14 @@
 ;; by the default 2s each in terminals that don't answer them (SSH/tmux).
 (setq xterm-query-timeout 0.1)
 
+;; Force light background mode.  The terminal's OSC 11 background reply
+;; has to arrive within xterm-query-timeout (and travel back through
+;; tmux), so detection often fails on tty frames; Emacs then falls back
+;; to a dark assumption and picks light foreground colors that are
+;; unreadable on a light background.  Setting this in early-init, before
+;; any frame's faces are resolved, wins over the fallback.
+(setq frame-background-mode 'light)
+
 ;; Don't wait on frame layout during startup.
 (setq frame-inhibit-implied-resize t)
 

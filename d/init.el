@@ -899,8 +899,8 @@
  '(circe-my-message-face ((t (:foreground "DarkRed"))))
  '(org-scheduled-previously ((t (:foreground "dark orchid"))))
  '(org-warning ((t (:foreground "dark blue"))))
- '(org-upcoming-deadline ((t (:foreground "hot pink"))))
- '(org-upcoming-distant-deadline ((t (:foreground "light pink"))))
+ '(org-upcoming-deadline ((t (:foreground "medium violet red"))))
+ '(org-upcoming-distant-deadline ((t (:foreground "palevioletred4"))))
  '(variable-pitch ((t nil))))
 
 (put 'downcase-region 'disabled nil)
