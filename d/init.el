@@ -236,6 +236,18 @@
   :config
   (aar/agents-setup-gptel))
 
+(use-package eat
+  :ensure t
+  :pin "nongnu"
+  :defer t
+  :init
+  ;; Claude Code's fullscreen renderer draws on the alternate screen and
+  ;; scrolls internally, so none of a long reply reaches Eat's scrollback.
+  ;; Use the classic renderer for every claude started from Emacs: output
+  ;; lands in the buffer, and `C-c C-e' (Eat's emacs mode) can scroll,
+  ;; search and copy it.  Terminals outside Emacs keep fullscreen.
+  (setenv "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN" "1"))
+
 (use-package graphviz-dot-mode :ensure t :pin "melpa" :defer t)
 (use-package groovy-mode       :ensure t :pin "melpa" :defer t)
 (use-package hamlet-mode       :ensure t :pin "melpa" :defer t)
@@ -397,7 +409,7 @@
                   (interactive) (other-window 2))) ;; forward two
 (global-set-key (kbd "C-x m") 'eshell)
 (global-set-key (kbd "C-x M") (lambda () (interactive) (eshell t)))
-(global-set-key (kbd "C-x M-m") 'shell)
+(global-set-key (kbd "C-x M-m") 'eat)
 (global-set-key (kbd "C-x 4 t") 'aar/transpose-windows)
 (global-set-key (kbd "C-x 4 o") 'aar/irc-home)
 (global-set-key (kbd "C-x 4 8") 'aar/irc-go-to-balls)
